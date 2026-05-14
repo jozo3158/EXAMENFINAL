@@ -1,0 +1,20 @@
+<div class="container">
+  <h2>Tareas</h2>
+
+  <app-create-task (taskCreated)="loadTasks()"></app-create-task>
+
+  <mat-button-toggle-group [(ngModel)]="selectedStatus" (change)="loadTasks()">
+    <mat-button-toggle value="pending">Pendientes</mat-button-toggle>
+    <mat-button-toggle value="in-progress">En progreso</mat-button-toggle>
+    <mat-button-toggle value="completed">Completadas</mat-button-toggle>
+  </mat-button-toggle-group>
+
+  <mat-list>
+    <mat-list-item *ngFor="let t of tasks">
+      <strong>{{ t.title }}</strong> — {{ t.description }}
+
+      <button mat-button color="primary" (click)="changeStatus(t, 'in-progress')">En progreso</button>
+      <button mat-button color="accent" (click)="changeStatus(t, 'completed')">Completada</button>
+    </mat-list-item>
+  </mat-list>
+</div>

@@ -1,0 +1,11 @@
+<div class="container">
+  <h2>Proyectos</h2>
+
+  <app-create-project (projectCreated)="loadProjects()"></app-create-project>
+
+  <mat-list>
+    <mat-list-item *ngFor="let p of projects">
+      <strong>{{ p.name }}</strong> — {{ p.description }}
+    </mat-list-item>
+  </mat-list>
+</div>
